@@ -54,7 +54,7 @@ def cache_wikitext_data(n_steps, batch_size, output_dir, seq_len=512):
     print(f"\n[TEXT] Caching WikiText-2 ({n_steps} batches)...")
     
     from src.text_adapter import TextAdapter
-    adapter = TextAdapter(batch_size=batch_size, split="train")
+    adapter = TextAdapter(seq_len=seq_len, batch_size=batch_size, split="train")
     
     all_batches = []
     for i in tqdm(range(n_steps), desc="Caching WikiText"):
